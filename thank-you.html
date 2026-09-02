@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberForge | Request Submitted</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#0a0a0b;color:#fafafa;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.card{max-width:500px;width:100%;background:#0d0d10;border:1px solid #1a1a1f;border-radius:20px;padding:40px;text-align:center;}
+.icon{font-size:64px;margin-bottom:16px;}
+h1{color:#10b981;font-size:24px;font-weight:800;margin-bottom:8px;}
+.ticket-box{background:#10b98110;border:2px dashed #10b981;border-radius:14px;padding:20px;margin:20px 0;}
+.ticket-label{font-size:11px;color:#52525b;text-transform:uppercase;margin-bottom:6px;}
+.ticket-id{font-size:28px;font-weight:800;font-family:monospace;color:#10b981;}
+p{color:#a1a1aa;font-size:14px;line-height:1.6;margin-bottom:12px;}
+.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center;}
+.btn{padding:12px 24px;border-radius:10px;border:none;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary{background:#10b981;color:#fff;}
+.btn-secondary{background:#1a1a1f;color:#a1a1aa;border:1px solid #1a1a1f;}
+.btn:hover{opacity:.88;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon">✅</div>
+  <h1>Request Submitted!</h1>
+  <div class="ticket-box">
+    <div class="ticket-label">Your Ticket ID</div>
+    <div class="ticket-id" id="ticket-id">Loading...</div>
+  </div>
+  <p>We have received your request and will review it shortly.</p>
+  <p>Our team will respond within <strong style="color:#fafafa;">24 hours</strong>.</p>
+  <p>Keep your Ticket ID to track your request status anytime.</p>
+  <div class="actions">
+    <a href="https://cyberforge-pro-wheat.vercel.app/track" class="btn btn-primary">🔍 Track Request</a>
+    <a href="index.html" class="btn btn-secondary">← Submit Another</a>
+  </div>
+  <p style="margin-top:20px;font-size:12px;color:#52525b;">
+    Questions? WhatsApp: +232 77 497 173<br>
+    Email: cyberforge010@gmail.com
+  </p>
+</div>
+
+<script>
+// Get Ticket ID from URL
+const params = new URLSearchParams(window.location.search);
+const ticketId = params.get('id');
+const service = params.get('service');
+
+if (ticketId) {
+  document.getElementById('ticket-id').textContent = ticketId;
+}
+
+// Also send email notification
+if (ticketId) {
+  fetch('https://ajdnkiwmqrpwefgicalw.supabase.co/functions/v1/send-email', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Client',
+      email: 'client@example.com',
+      subject: 'New ' + (service || 'Project') + ' Request',
+      message: 'Ticket ID: ' + ticketId,
+      service_type: service || 'project',
+      severity: 'medium',
+      ticketId: ticketId,
+    }),
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

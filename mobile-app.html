@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberForge | Mobile App Form</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#0a0a0b;color:#fafafa;min-height:100vh;}
+#shell{max-width:780px;margin:0 auto;padding:16px;}
+.hdr{background:#0d0d10;border-radius:16px 16px 0 0;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;border:1px solid #1a1a1f;}
+.hdr-left h1{color:#10b981;font-size:18px;font-weight:700;}
+.hdr-left p{color:#52525b;font-size:11px;margin-top:4px;}
+.pct-num{color:#10b981;font-weight:700;font-size:22px;}
+.prog-bar{height:5px;background:#1a1a1f;}
+.prog-fill{height:100%;background:#10b981;transition:width .35s;width:0%;}
+.sec-hdr{background:#111113;padding:20px 24px;border:1px solid #1a1a1f;border-top:none;}
+.sec-hdr .eyebrow{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#10b981;margin-bottom:4px;}
+.sec-hdr h2{font-size:20px;font-weight:700;}
+.sec-hdr p{font-size:12px;color:#a1a1aa;margin-top:3px;}
+.fields{background:#111113;padding:24px;border:1px solid #1a1a1f;border-top:none;}
+.fw{margin-bottom:20px;}
+.fl{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#fafafa;margin-bottom:5px;}
+.fl .req{color:#ef4444;margin-left:3px;}
+input[type=text],input[type=email],input[type=tel]{width:100%;border:none;border-bottom:2px solid #1a1a1f;padding:10px 2px;font-size:14px;color:#fafafa;background:transparent;outline:none;font-family:inherit;}
+input:focus{border-bottom-color:#10b981;}
+textarea{width:100%;border:1.5px solid #1a1a1f;border-radius:10px;padding:10px 14px;font-size:14px;color:#fafafa;background:#0d0d10;outline:none;font-family:inherit;resize:vertical;margin-top:5px;line-height:1.6;}
+textarea:focus{border-color:#10b981;}
+.rb-list{margin-top:7px;display:flex;flex-direction:column;gap:5px;}
+.opt-row{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:13px;color:#a1a1aa;padding:4px 0;line-height:1.4;}
+.opt-row input{accent-color:#10b981;width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:7px;}
+.opt-row:hover + .selection-help, .selection-help:hover{display:block;}
+.selection-help{display:none;background:#10b98110;border:1px solid #10b98130;border-radius:10px;padding:10px 14px;font-size:12px;color:#10b981;margin-top:8px;line-height:1.5;}
+.nav-bar{background:#111113;padding:16px 24px;border:1px solid #1a1a1f;border-top:none;border-radius:0 0 16px 16px;display:flex;justify-content:space-between;align-items:center;}
+.btn{padding:10px 22px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;display:flex;align-items:center;gap:6px;}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+.btn.sec{background:#1a1a1f;color:#a1a1aa;}
+.btn.pri{background:#10b981;color:#fff;}
+.btn.suc{background:#10b981;color:#fff;}
+.back-link{color:#52525b;font-size:12px;text-decoration:none;display:inline-block;margin-bottom:12px;}
+.back-link:hover{color:#10b981;}
+@media(max-width:600px){.cb-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="shell">
+  <a href="index.html" class="back-link">← All Services</a>
+  <div class="hdr">
+    <div class="hdr-left"><h1>📱 Mobile App Form</h1><p id="save-lbl">Auto-saves as you type</p></div>
+    <div class="pct-num" id="tot-pct">0%</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+  <div class="sec-hdr">
+    <div class="eyebrow" id="sec-eyebrow"></div>
+    <h2 id="sec-title"></h2>
+    <p id="sec-sub"></p>
+  </div>
+  <div class="fields" id="fields"></div>
+  <div class="nav-bar">
+    <button class="btn sec" id="prev-btn" onclick="go(-1)">← Previous</button>
+    <button class="btn pri" id="next-btn" onclick="go(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+{id:1,title:'Platform',sub:'Which platform do you need?',fields:[
+  {i:'platform',l:'Platform',t:'rb',r:1,opts:[
+    {val:'ios',label:'iOS only',help:'For iPhone and iPad users. Best if your customers mostly use Apple devices.'},
+    {val:'android',label:'Android only',help:'For Android phones and tablets. Covers most users in Sierra Leone and globally.'},
+    {val:'both',label:'Both (cross-platform)',help:'One app that works on both iOS and Android. Most cost-effective.'},
+  ]},
+]},
+{id:2,title:'App Type',sub:'What does your app do?',fields:[
+  {i:'app_type',l:'App Type',t:'rb',r:1,opts:[
+    {val:'ecommerce',label:'E-Commerce / Shopping',help:'Sell products through the app with cart and payment.'},
+    {val:'booking',label:'Booking / Reservation',help:'Allow users to book services, rooms, or appointments.'},
+    {val:'social',label:'Social / Community',help:'Users interact with each other, post content, and chat.'},
+    {val:'delivery',label:'On-Demand Delivery',help:'Order food, packages, or services for delivery.'},
+    {val:'health',label:'Health / Fitness',help:'Track workouts, appointments, or health data.'},
+    {val:'education',label:'Education / Learning',help:'Online courses, quizzes, and learning materials.'},
+    {val:'business',label:'Business / Productivity',help:'Tools to help businesses manage operations.'},
+  ]},
+]},
+{id:3,title:'Core Features',sub:'What features are essential?',fields:[
+  {i:'features',l:'Essential Features',t:'cb',r:1,opts:[
+    {val:'login',label:'Login / Registration',help:'Users create accounts with email, phone, or social media.'},
+    {val:'push',label:'Push Notifications',help:'Send alerts and updates to users even when app is closed.'},
+    {val:'payment',label:'Payment Integration',help:'Accept payments in-app via card or mobile money.'},
+    {val:'gps',label:'GPS / Location',help:'Track user location for maps, delivery, or check-ins.'},
+    {val:'chat',label:'Chat / Messaging',help:'Users can message each other or your support team.'},
+    {val:'offline',label:'Offline Support',help:'App works without internet connection.'},
+    {val:'camera',label:'Camera / Photos',help:'Users can upload photos from their device.'},
+    {val:'realtime',label:'Real-time Updates',help:'Data updates instantly without refreshing.'},
+  ]},
+  {i:'app_name',l:'App Name Preference',t:'text',h:'What do you want to call your app? Leave blank if not sure.'},
+]},
+{id:4,title:'App Store & Design',sub:'Publishing and appearance',fields:[
+  {i:'icon',l:'App Icon Design',t:'rb',opts:[
+    {val:'yes',label:'Yes - need design',help:'We will design a professional app icon.'},
+    {val:'no',label:'No - I have one',help:'You will provide your existing icon.'},
+  ]},
+  {i:'screenshots',l:'App Store Screenshots',t:'rb',opts:[
+    {val:'yes',label:'Yes - need help',help:'We will create screenshots for App Store listing.'},
+    {val:'no',label:'No - I will handle',help:'You will provide screenshots.'},
+  ]},
+  {i:'colors',l:'App Color Scheme',t:'text',h:'Example: Green and white, or #10B981'},
+  {i:'refs',l:'Reference Apps You Like',t:'ta',rows:2,h:'Paste app names or links and what you like about them.'},
+]},
+{id:5,title:'Your Details',sub:'How we contact you',fields:[
+  {i:'name',l:'Full Name',t:'text',r:1},
+  {i:'email',l:'Email',t:'email',r:1},
+  {i:'phone',l:'Phone / WhatsApp',t:'tel'},
+  {i:'company',l:'Company',t:'text'},
+  {i:'country',l:'Country',t:'text'},
+]},
+{id:6,title:'Budget & Submit',sub:'Final details',fields:[
+  {i:'budget',l:'Budget Range',t:'rb',r:1,opts:[
+    {val:'under500',label:'Under $500',help:'Simple information app.'},
+    {val:'500-1000',label:'$500 – $1,000',help:'Basic app with a few features.'},
+    {val:'1000-3000',label:'$1,000 – $3,000',help:'App with login, database, and notifications.'},
+    {val:'3000-7000',label:'$3,000 – $7,000',help:'Full app with payments and multiple features.'},
+    {val:'7000plus',label:'$7,000+',help:'Complex app with advanced functionality.'},
+    {val:'notsure',label:'Not sure',help:'We will help determine the budget.'},
+  ]},
+  {i:'deadline',l:'When do you need this?',t:'text',r:1,h:'Example: 2 months, Flexible'},
+]},
+];
+
+let cur=0,data={};
+function load(){try{const s=localStorage.getItem('cf_mobile_app');if(s)data=JSON.parse(s);}catch(e){}renderAll();}
+function save(){try{localStorage.setItem('cf_mobile_app',JSON.stringify(data));document.getElementById('save-lbl').textContent='✓ Saved';}catch(e){}}
+function set(id,val){data[id]=val;save();updatePcts();}
+function toggleCb(id,val){const cur=data[id]||[];data[id]=cur.includes(val)?cur.filter(v=>v!==val):[...cur,val];save();updatePcts();}
+
+function pct(){
+  const req=SECTIONS.flatMap(s=>s.fields).filter(f=>f.r);
+  const filled=req.filter(f=>{const v=data[f.i];return Array.isArray(v)?v.length>0:v&&String(v).trim()!=='';});
+  return Math.round(filled.length/req.length*100);
+}
+function updatePcts(){const tp=pct();document.getElementById('tot-pct').textContent=tp+'%';document.getElementById('prog-fill').style.width=tp+'%';}
+
+function fieldHTML(f){
+  const v=data[f.i]||'';
+  const lbl=`<label class="fl">${f.l}${f.r?'<span class="req">*</span>':''}</label>`;
+  const hint=f.h?`<span style="font-size:11px;color:#52525b;display:block;margin-top:3px;">${f.h}</span>`:'';
+  if(f.t==='text'||f.t==='email'||f.t==='tel'){return `<div class="fw">${lbl}<input type="${f.t}" value="${String(v).replace(/"/g,'&quot;')}" oninput="set('${f.i}',this.value)">${hint}</div>`;}
+  if(f.t==='ta'){return `<div class="fw">${lbl}${hint}<textarea rows="${f.rows||2}" oninput="set('${f.i}',this.value)">${String(v).replace(/</g,'&lt;')}</textarea></div>`;}
+  if(f.t==='rb'){const items=f.opts.map(o=>`<div><label class="opt-row"><input type="radio" name="${f.i}" ${v===o.val?'checked':''} onchange="set('${f.i}','${o.val}');toggleHelp('sel_${o.val}')">${o.label}</label>${o.help?`<div class="selection-help" >💡 ${o.help}</div>`:''}</div>`).join('');return `<div class="fw">${lbl}<div class="rb-list">${items}</div></div>`;}
+  if(f.t==='cb'){const items=f.opts.map(o=>`<div><label class="opt-row"><input type="checkbox" ${(data[f.i]||[]).includes(o.val)?'checked':''} onchange="toggleCb('${f.i}','${o.val}')">${o.label}</label></div>`).join('');return `<div class="fw">${lbl}<div class="cb-grid">${items}</div></div>`;}
+  return '';
+}
+
+function toggleHelp(id){const el=document.getElementById(id);if(el)el.classList.toggle('show');}
+function renderSection(){
+  const sec=SECTIONS[cur];
+  document.getElementById('sec-eyebrow').textContent=`Step ${cur+1} of ${SECTIONS.length}`;
+  document.getElementById('sec-title').textContent=sec.title;
+  document.getElementById('sec-sub').textContent=sec.sub;
+  document.getElementById('fields').innerHTML=sec.fields.map(fieldHTML).join('');
+  const nb=document.getElementById('next-btn');
+  if(cur===SECTIONS.length-1){nb.innerHTML='✓ Submit';nb.className='btn suc';nb.onclick=submitForm;}
+  else{nb.innerHTML='Next →';nb.className='btn pri';nb.onclick=()=>go(1);}
+  document.getElementById('prev-btn').disabled=cur===0;
+}
+function renderAll(){renderSection();updatePcts();}
+function go(d){cur=Math.max(0,Math.min(SECTIONS.length-1,cur+d));renderAll();window.scrollTo(0,0);}
+
+async function submitForm(){
+  const btn=document.getElementById('next-btn');
+  btn.disabled=true;btn.textContent='Submitting...';
+  const details=SECTIONS.flatMap(s=>s.fields).map(f=>{const v=data[f.i];return f.l+': '+(Array.isArray(v)?v.join(', '):v||'N/A');}).join('\n');
+  try{
+    const res=await fetch('https://ajdnkiwmqrpwefgicalw.supabase.co/rest/v1/submissions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':'sb_publishable_tgqkjs5E_wt_UeOo2eoReQ_AS8fZy7D','Authorization':'Bearer sb_publishable_tgqkjs5E_wt_UeOo2eoReQ_AS8fZy7D'},
+      body:JSON.stringify({name:data.name,email:data.email,phone:data.phone||null,company:data.company||null,service_type:'mobile-app',severity:'medium',subject:'Mobile App: '+(data.app_type||'Request'),message:details})
+    });
+    const result=await res.json();
+    if(!res.ok)throw new Error('Failed');
+    const ticketId=(result[0]?.id||'').substring(0,8).toUpperCase();
+    localStorage.removeItem('cf_mobile_app');
+    window.location.href='thank-you.html?id='+ticketId+'&service=mobile-app';
+  }catch(e){alert('Failed to submit. Try again.');btn.disabled=false;btn.textContent='✓ Submit';}
+}
+
+load();
+</script>
+</body>
+</html>

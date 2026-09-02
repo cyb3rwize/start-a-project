@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberForge | Cybersecurity Audit Form</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#0a0a0b;color:#fafafa;min-height:100vh;}
+#shell{max-width:780px;margin:0 auto;padding:16px;}
+.hdr{background:#0d0d10;border-radius:16px 16px 0 0;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;border:1px solid #1a1a1f;}
+.hdr-left h1{color:#10b981;font-size:18px;font-weight:700;}
+.hdr-left p{color:#52525b;font-size:11px;margin-top:4px;}
+.pct-num{color:#10b981;font-weight:700;font-size:22px;}
+.prog-bar{height:5px;background:#1a1a1f;}
+.prog-fill{height:100%;background:#10b981;transition:width .35s;width:0%;}
+.sec-hdr{background:#111113;padding:20px 24px;border:1px solid #1a1a1f;border-top:none;}
+.sec-hdr .eyebrow{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#10b981;margin-bottom:4px;}
+.sec-hdr h2{font-size:20px;font-weight:700;}
+.sec-hdr p{font-size:12px;color:#a1a1aa;margin-top:3px;}
+.fields{background:#111113;padding:24px;border:1px solid #1a1a1f;border-top:none;}
+.fw{margin-bottom:20px;}
+.fl{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#fafafa;margin-bottom:5px;}
+.fl .req{color:#ef4444;margin-left:3px;}
+input[type=text],input[type=email],input[type=tel]{width:100%;border:none;border-bottom:2px solid #1a1a1f;padding:10px 2px;font-size:14px;color:#fafafa;background:transparent;outline:none;font-family:inherit;}
+input:focus{border-bottom-color:#10b981;}
+textarea{width:100%;border:1.5px solid #1a1a1f;border-radius:10px;padding:10px 14px;font-size:14px;color:#fafafa;background:#0d0d10;outline:none;font-family:inherit;resize:vertical;margin-top:5px;line-height:1.6;}
+textarea:focus{border-color:#10b981;}
+.rb-list{margin-top:7px;display:flex;flex-direction:column;gap:5px;}
+.opt-row{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:13px;color:#a1a1aa;padding:4px 0;line-height:1.4;}
+.opt-row input{accent-color:#10b981;width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer;}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:7px;}
+.opt-row:hover + .selection-help, .selection-help:hover{display:block;}
+.selection-help{display:none;background:#10b98110;border:1px solid #10b98130;border-radius:10px;padding:10px 14px;font-size:12px;color:#10b981;margin-top:8px;line-height:1.5;}
+.nav-bar{background:#111113;padding:16px 24px;border:1px solid #1a1a1f;border-top:none;border-radius:0 0 16px 16px;display:flex;justify-content:space-between;align-items:center;}
+.btn{padding:10px 22px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;display:flex;align-items:center;gap:6px;}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+.btn.sec{background:#1a1a1f;color:#a1a1aa;}
+.btn.pri{background:#10b981;color:#fff;}
+.btn.suc{background:#10b981;color:#fff;}
+.back-link{color:#52525b;font-size:12px;text-decoration:none;display:inline-block;margin-bottom:12px;}
+.back-link:hover{color:#10b981;}
+@media(max-width:600px){.cb-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="shell">
+  <a href="index.html" class="back-link">← All Services</a>
+  <div class="hdr">
+    <div class="hdr-left"><h1>🛡️ Cybersecurity Audit Form</h1><p id="save-lbl">Auto-saves as you type</p></div>
+    <div class="pct-num" id="tot-pct">0%</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+  <div class="sec-hdr">
+    <div class="eyebrow" id="sec-eyebrow"></div>
+    <h2 id="sec-title"></h2>
+    <p id="sec-sub"></p>
+  </div>
+  <div class="fields" id="fields"></div>
+  <div class="nav-bar">
+    <button class="btn sec" id="prev-btn" onclick="go(-1)">← Previous</button>
+    <button class="btn pri" id="next-btn" onclick="go(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+{id:1,title:'Audit Scope',sub:'What needs to be audited?',fields:[
+  {i:'scope',l:'Audit Scope',t:'rb',r:1,opts:[
+    {val:'webapp',label:'Web Application',help:'Test your website or web app for security vulnerabilities like SQL injection, XSS, and broken authentication.'},
+    {val:'mobile',label:'Mobile App',help:'Test your iOS or Android app for security flaws in data storage, API communication, and authentication.'},
+    {val:'network',label:'Network Infrastructure',help:'Test your servers, firewalls, and network devices for misconfigurations and vulnerabilities.'},
+    {val:'cloud',label:'Cloud Services',help:'Audit your AWS, Azure, or cloud configuration for security gaps.'},
+    {val:'all',label:'All of the Above',help:'Complete security audit covering all systems.'},
+  ]},
+]},
+{id:2,title:'System Details',sub:'Tell us about your systems',fields:[
+  {i:'systems',l:'How many systems/applications need auditing?',t:'text',r:1,h:'Example: 2 websites, 1 mobile app, 3 servers'},
+  {i:'tech',l:'Technology Stack Used',t:'text',h:'Example: Next.js, Node.js, PostgreSQL, AWS'},
+  {i:'compliance',l:'Compliance Requirements',t:'cb',opts:[
+    {val:'pci',label:'PCI DSS',help:'Payment Card Industry - required if you process card payments.'},
+    {val:'hipaa',label:'HIPAA',help:'Health Insurance Portability - required for healthcare data.'},
+    {val:'gdpr',label:'GDPR',help:'General Data Protection Regulation - required for EU user data.'},
+    {val:'none',label:'No specific compliance',help:'No regulatory requirements.'},
+  ]},
+  {i:'env',l:'Is this production or staging?',t:'rb',opts:[
+    {val:'production',label:'Production (live)',help:'The live system used by real users.'},
+    {val:'staging',label:'Staging (testing)',help:'A test environment before going live.'},
+  ]},
+]},
+{id:3,title:'Audit Goals',sub:'Why do you need this audit?',fields:[
+  {i:'goal',l:'Primary Goal',t:'rb',r:1,opts:[
+    {val:'find',label:'Find vulnerabilities before hackers do',help:'Proactive security check to identify and fix weaknesses.'},
+    {val:'compliance',label:'Compliance certification',help:'Need to prove compliance with regulations.'},
+    {val:'prelaunch',label:'Pre-launch security check',help:'Security check before launching a new product.'},
+    {val:'postbreach',label:'Post-breach investigation',help:'Investigate how a breach happened and prevent recurrence.'},
+  ]},
+]},
+{id:4,title:'Access',sub:'What access can you provide?',fields:[
+  {i:'access',l:'Access Level',t:'rb',r:1,opts:[
+    {val:'full',label:'Full access',help:'We get credentials and can access all systems for thorough testing.'},
+    {val:'partial',label:'Partial access',help:'We get limited access to specific systems.'},
+    {val:'none',label:'No access (black box)',help:'We test from outside with no internal access.'},
+  ]},
+]},
+{id:5,title:'Your Details',sub:'How we contact you',fields:[
+  {i:'name',l:'Full Name',t:'text',r:1},
+  {i:'email',l:'Email',t:'email',r:1},
+  {i:'phone',l:'Phone / WhatsApp',t:'tel'},
+  {i:'company',l:'Company',t:'text'},
+  {i:'country',l:'Country',t:'text'},
+]},
+{id:6,title:'Budget & Submit',sub:'Final details',fields:[
+  {i:'budget',l:'Budget Range',t:'rb',r:1,opts:[
+    {val:'under500',label:'Under $500',help:'Basic security assessment of a single system.'},
+    {val:'500-1000',label:'$500 – $1,000',help:'Standard audit of web app or network.'},
+    {val:'1000-3000',label:'$1,000 – $3,000',help:'Comprehensive audit with detailed reporting.'},
+    {val:'3000plus',label:'$3,000+',help:'Enterprise-grade security audit with compliance.'},
+    {val:'notsure',label:'Not sure',help:'We will help determine the right scope.'},
+  ]},
+  {i:'deadline',l:'When do you need this?',t:'text',r:1},
+]},
+];
+
+let cur=0,data={};
+function load(){try{const s=localStorage.getItem('cf_cybersecurity');if(s)data=JSON.parse(s);}catch(e){}renderAll();}
+function save(){try{localStorage.setItem('cf_cybersecurity',JSON.stringify(data));document.getElementById('save-lbl').textContent='✓ Saved';}catch(e){}}
+function set(id,val){data[id]=val;save();updatePcts();}
+function toggleCb(id,val){const cur=data[id]||[];data[id]=cur.includes(val)?cur.filter(v=>v!==val):[...cur,val];save();updatePcts();}
+
+function pct(){const req=SECTIONS.flatMap(s=>s.fields).filter(f=>f.r);const filled=req.filter(f=>{const v=data[f.i];return Array.isArray(v)?v.length>0:v&&String(v).trim()!=='';});return Math.round(filled.length/req.length*100);}
+function updatePcts(){const tp=pct();document.getElementById('tot-pct').textContent=tp+'%';document.getElementById('prog-fill').style.width=tp+'%';}
+
+function fieldHTML(f){
+  const v=data[f.i]||'';
+  const lbl=`<label class="fl">${f.l}${f.r?'<span class="req">*</span>':''}</label>`;
+  const hint=f.h?`<span style="font-size:11px;color:#52525b;display:block;margin-top:3px;">${f.h}</span>`:'';
+  if(f.t==='text'||f.t==='email'||f.t==='tel'){return `<div class="fw">${lbl}<input type="${f.t}" value="${String(v).replace(/"/g,'&quot;')}" oninput="set('${f.i}',this.value)">${hint}</div>`;}
+  if(f.t==='ta'){return `<div class="fw">${lbl}${hint}<textarea rows="${f.rows||2}" oninput="set('${f.i}',this.value)">${String(v).replace(/</g,'&lt;')}</textarea></div>`;}
+  if(f.t==='rb'){const items=f.opts.map(o=>`<div><label class="opt-row"><input type="radio" name="${f.i}" ${v===o.val?'checked':''} onchange="set('${f.i}','${o.val}');toggleHelp('sel_${o.val}')">${o.label}</label>${o.help?`<div class="selection-help" >💡 ${o.help}</div>`:''}</div>`).join('');return `<div class="fw">${lbl}<div class="rb-list">${items}</div></div>`;}
+  if(f.t==='cb'){const items=f.opts.map(o=>`<div><label class="opt-row"><input type="checkbox" ${(data[f.i]||[]).includes(o.val)?'checked':''} onchange="toggleCb('${f.i}','${o.val}')">${o.label}</label>${o.help?`<div class="selection-help" style="display:none">💡 ${o.help}</div>`:''}</div>`).join('');return `<div class="fw">${lbl}<div class="cb-grid">${items}</div></div>`;}
+  return '';
+}
+
+function toggleHelp(id){const el=document.getElementById(id);if(el)el.classList.toggle('show');}
+function renderSection(){
+  const sec=SECTIONS[cur];
+  document.getElementById('sec-eyebrow').textContent=`Step ${cur+1} of ${SECTIONS.length}`;
+  document.getElementById('sec-title').textContent=sec.title;
+  document.getElementById('sec-sub').textContent=sec.sub;
+  document.getElementById('fields').innerHTML=sec.fields.map(fieldHTML).join('');
+  const nb=document.getElementById('next-btn');
+  if(cur===SECTIONS.length-1){nb.innerHTML='✓ Submit';nb.className='btn suc';nb.onclick=submitForm;}
+  else{nb.innerHTML='Next →';nb.className='btn pri';nb.onclick=()=>go(1);}
+  document.getElementById('prev-btn').disabled=cur===0;
+}
+function renderAll(){renderSection();updatePcts();}
+function go(d){cur=Math.max(0,Math.min(SECTIONS.length-1,cur+d));renderAll();window.scrollTo(0,0);}
+
+async function submitForm(){
+  const btn=document.getElementById('next-btn');
+  btn.disabled=true;btn.textContent='Submitting...';
+  const details=SECTIONS.flatMap(s=>s.fields).map(f=>{const v=data[f.i];return f.l+': '+(Array.isArray(v)?v.join(', '):v||'N/A');}).join('\n');
+  try{
+    const res=await fetch('https://ajdnkiwmqrpwefgicalw.supabase.co/rest/v1/submissions',{
+      method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_tgqkjs5E_wt_UeOo2eoReQ_AS8fZy7D','Authorization':'Bearer sb_publishable_tgqkjs5E_wt_UeOo2eoReQ_AS8fZy7D'},
+      body:JSON.stringify({name:data.name,email:data.email,phone:data.phone||null,company:data.company||null,service_type:'cybersecurity',severity:'medium',subject:'Cybersecurity Audit: '+(data.scope||'Request'),message:details})
+    });
+    const result=await res.json();
+    if(!res.ok)throw new Error('Failed');
+    const ticketId=(result[0]?.id||'').substring(0,8).toUpperCase();
+    localStorage.removeItem('cf_cybersecurity');
+    window.location.href='thank-you.html?id='+ticketId+'&service=cybersecurity';
+  }catch(e){alert('Failed. Try again.');btn.disabled=false;btn.textContent='✓ Submit';}
+}
+
+load();
+</script>
+</body>
+</html>

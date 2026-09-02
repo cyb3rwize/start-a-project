@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberForge | Start Your Project</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#0a0a0b;color:#fafafa;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.container{max-width:900px;width:100%;}
+.header{text-align:center;margin-bottom:32px;}
+.header .logo{font-size:48px;margin-bottom:12px;}
+.header h1{color:#10b981;font-size:28px;font-weight:800;margin-bottom:8px;}
+.header p{color:#52525b;font-size:14px;}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.service-card{background:#0d0d10;border:2px solid #1a1a1f;border-radius:16px;padding:24px;cursor:pointer;transition:all .2s;text-decoration:none;color:inherit;display:block;}
+.service-card:hover{border-color:#10b981;background:#10b98110;transform:translateY(-2px);}
+.service-card .icon{font-size:40px;margin-bottom:12px;}
+.service-card h3{color:#fafafa;font-size:18px;font-weight:700;margin-bottom:6px;}
+.service-card p{color:#52525b;font-size:12px;line-height:1.5;margin-bottom:12px;}
+.service-card .cta{color:#10b981;font-size:13px;font-weight:600;}
+.service-card:hover .cta{text-decoration:underline;}
+@media(max-width:600px){.service-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">⚡</div>
+    <h1>CyberForge — Start Your Project</h1>
+    <p>Choose your service below. Each service has a tailored form to understand your needs.</p>
+  </div>
+  <div class="service-grid">
+    <a href="web-dev.html" class="service-card">
+      <div class="icon">💻</div>
+      <h3>Web Development</h3>
+      <p>Corporate websites, e-commerce stores, web applications, and landing pages.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="mobile-app.html" class="service-card">
+      <div class="icon">📱</div>
+      <h3>Mobile App</h3>
+      <p>iOS and Android applications for e-commerce, booking, delivery, and more.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="cybersecurity.html" class="service-card">
+      <div class="icon">🛡️</div>
+      <h3>Cybersecurity Audit</h3>
+      <p>Security assessment for web apps, mobile apps, networks, and cloud services.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="pentesting.html" class="service-card">
+      <div class="icon">🎯</div>
+      <h3>Penetration Testing</h3>
+      <p>Simulated attacks to find vulnerabilities before real hackers do.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="ethical-hacking.html" class="service-card">
+      <div class="icon">🔓</div>
+      <h3>Ethical Hacking</h3>
+      <p>Red team operations, social engineering, and physical security testing.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="it-consulting.html" class="service-card">
+      <div class="icon">🖥️</div>
+      <h3>IT Consulting</h3>
+      <p>Infrastructure setup, cloud migration, network design, and technical training.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+  </div>
+</div>
+</body>
+</html>

@@ -3,441 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Client Project Discovery Form</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<title>CyberForge | Start Your Project</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F4F7FA;color:#1C2833;min-height:100vh;}
-:root{--nav:#1A3C5E;--accent:#2E86C1;--gold:#D4AC0D;--green:#1E8449;--border:#D5D8DC;--mid:#5D6D7E;--light:#E8F4FD;}
-#shell{max-width:820px;margin:0 auto;padding:16px;}
-.hdr{background:var(--nav);border-radius:10px 10px 0 0;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;}
-.hdr-left h1{color:#fff;font-size:15px;font-weight:600;}
-.hdr-left p{color:rgba(255,255,255,.5);font-size:11px;margin-top:2px;}
-.hdr-right{display:flex;align-items:center;gap:10px;}
-.pct-badge{text-align:right;}
-.pct-badge .num{color:var(--gold);font-weight:700;font-size:20px;line-height:1;}
-.pct-badge .lbl{color:rgba(255,255,255,.45);font-size:9px;text-transform:uppercase;letter-spacing:.06em;}
-.save-status{color:rgba(255,255,255,.55);font-size:11px;}
-.hdr-btns{display:flex;gap:6px;}
-.hbtn{border-radius:20px;cursor:pointer;font-size:12px;font-family:inherit;display:flex;align-items:center;gap:5px;padding:6px 13px;transition:opacity .15s;}
-.hbtn:hover{opacity:.82;}
-.hbtn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);}
-.hbtn.danger{background:rgba(255,60,60,.18);color:#ffb3b3;border:1px solid rgba(255,100,100,.3);}
-.prog-bar{height:5px;background:rgba(0,0,0,.12);}
-.prog-fill{height:100%;background:var(--gold);transition:width .35s ease;}
-.tabs{display:flex;gap:4px;padding:10px 14px;background:#EEF3F8;border-bottom:1px solid var(--border);overflow-x:auto;}
-.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;min-width:50px;flex-shrink:0;background:#fff;transition:all .15s;}
-.tab:hover{border-color:var(--accent);}
-.tab.act{background:var(--nav);border-color:var(--nav);}
-.tab .letter{font-weight:700;font-size:15px;color:var(--nav);}
-.tab.act .letter{color:#fff;}
-.tab .dot{width:20px;height:3px;border-radius:2px;background:var(--border);}
-.tab.act .dot{background:var(--gold);}
-.tab.done .dot{background:#2ECC71;}
-.tab.partial .dot{background:var(--accent);}
-.sec-hdr{padding:18px 22px 14px;border-bottom:1px solid var(--border);background:#fff;display:flex;justify-content:space-between;align-items:flex-start;}
-.sec-hdr .eyebrow{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:4px;}
-.sec-hdr h2{font-size:19px;font-weight:600;color:var(--nav);}
-.sec-hdr p{font-size:12px;color:var(--mid);margin-top:3px;}
-.sec-pct .n{font-size:20px;font-weight:700;color:var(--accent);line-height:1;}
-.sec-pct .l{font-size:10px;color:var(--mid);}
-.fields{background:#fff;padding:22px;padding-bottom:8px;}
-.fw{margin-bottom:22px;}
-.fl{display:block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--nav);margin-bottom:5px;}
-.fl .req{color:#E74C3C;margin-left:3px;}
-.fhint{font-size:11px;color:var(--mid);margin-top:3px;display:block;line-height:1.5;}
-input[type=text],input[type=email],input[type=tel]{width:100%;border:none;border-bottom:2px solid var(--border);padding:8px 2px;font-size:13.5px;color:#1C2833;background:transparent;outline:none;font-family:inherit;transition:border-color .2s;}
-input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{border-bottom-color:var(--accent);}
-textarea{width:100%;border:1.5px solid var(--border);border-radius:7px;padding:9px 11px;font-size:13.5px;color:#1C2833;background:#fff;outline:none;font-family:inherit;resize:vertical;transition:border-color .2s;margin-top:5px;line-height:1.6;}
-textarea:focus{border-color:var(--accent);}
-.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:7px;}
-.opt-row{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:13px;color:#1C2833;padding:4px 0;line-height:1.4;}
-.opt-row input{accent-color:var(--accent);width:14px;height:14px;flex-shrink:0;margin-top:2px;cursor:pointer;}
-.rb-list{margin-top:7px;display:flex;flex-direction:column;gap:5px;}
-.nav-bar{background:#fff;padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;border-radius:0 0 10px 10px;}
-.nav-dots{display:flex;gap:5px;align-items:center;}
-.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:background .2s;}
-.nav-dot.act{background:var(--nav);}
-.nav-dot.has{background:var(--accent);}
-.btn{padding:9px 22px;border-radius:7px;border:none;cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;transition:opacity .15s;display:flex;align-items:center;gap:6px;}
-.btn:hover{opacity:.88;}
-.btn:disabled{opacity:.35;cursor:not-allowed;}
-.btn.sec{background:#EEF3F8;color:#1C2833;border:1px solid var(--border);}
-.btn.pri{background:var(--accent);color:#fff;}
-.btn.suc{background:var(--green);color:#fff;}
-#print-view{display:none;padding:32px;background:#fff;border-radius:10px;max-width:820px;margin:0 auto;}
-.print-hdr{text-align:center;padding-bottom:22px;border-bottom:3px solid var(--nav);margin-bottom:28px;}
-.print-hdr h1{font-size:24px;color:var(--nav);}
-.print-hdr p{font-size:12px;color:var(--mid);margin-top:6px;}
-.print-sec{margin-bottom:28px;}
-.print-sec-hdr{background:var(--nav);color:#fff;padding:10px 16px;border-radius:7px;margin-bottom:14px;}
-.print-sec-hdr strong{font-size:14px;}
-.print-sec-hdr span{font-size:11px;opacity:.7;display:block;margin-top:2px;}
-.print-field{margin-bottom:13px;padding-bottom:13px;border-bottom:1px solid #eee;}
-.print-field .pl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);margin-bottom:3px;}
-.print-field .pv{font-size:13.5px;color:#1C2833;line-height:1.6;}
-.sigs{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;padding-top:24px;border-top:1px solid var(--border);}
-.sig-box .title{font-weight:600;color:var(--nav);font-size:13px;margin-bottom:10px;}
-.sig-line{border-bottom:2px solid var(--border);height:48px;margin-bottom:8px;}
-.sig-info{font-size:12px;color:var(--mid);line-height:1.8;}
-.print-actions{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
-.share-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
-.share-card{background:#f8f9fa;border:1.5px solid var(--border);border-radius:9px;padding:14px;}
-.share-card h3{font-size:13px;font-weight:600;color:var(--nav);margin-bottom:5px;}
-.share-card p{font-size:12px;color:var(--mid);line-height:1.5;margin-bottom:10px;}
-.toast{position:fixed;bottom:24px;right:24px;background:var(--nav);color:#fff;padding:10px 18px;border-radius:7px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;}
-.toast.show{opacity:1;}
-@media print{
-  body{background:#fff;}
-  #shell{display:none!important;}
-  #print-view{display:block!important;max-width:100%;padding:20px;}
-  .print-actions,.hdr-btns,.back-btn{display:none!important;}
-  .print-hdr{padding-bottom:16px;margin-bottom:20px;}
-  .print-field{page-break-inside:avoid;}
-  .print-sec{page-break-inside:avoid;}
-}
-@media(max-width:600px){.cb-grid{grid-template-columns:1fr;}.share-cards{grid-template-columns:1fr;}.sigs{grid-template-columns:1fr;}.hbtn span{display:none;}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#0a0a0b;color:#fafafa;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.container{max-width:900px;width:100%;}
+.header{text-align:center;margin-bottom:32px;}
+.header .logo{font-size:48px;margin-bottom:12px;}
+.header h1{color:#10b981;font-size:28px;font-weight:800;margin-bottom:8px;}
+.header p{color:#52525b;font-size:14px;}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.service-card{background:#0d0d10;border:2px solid #1a1a1f;border-radius:16px;padding:24px;cursor:pointer;transition:all .2s;text-decoration:none;color:inherit;display:block;}
+.service-card:hover{border-color:#10b981;background:#10b98110;transform:translateY(-2px);}
+.service-card .icon{font-size:40px;margin-bottom:12px;}
+.service-card h3{color:#fafafa;font-size:18px;font-weight:700;margin-bottom:6px;}
+.service-card p{color:#52525b;font-size:12px;line-height:1.5;margin-bottom:12px;}
+.service-card .cta{color:#10b981;font-size:13px;font-weight:600;}
+.service-card:hover .cta{text-decoration:underline;}
+@media(max-width:600px){.service-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
-
-<div id="shell">
-  <div class="hdr">
-    <div class="hdr-left">
-      <h1>Client Project Discovery Form</h1>
-      <p id="save-lbl">Auto-saves as you type</p>
-    </div>
-    <div class="hdr-right">
-      <div class="pct-badge"><div class="num" id="tot-pct">0%</div><div class="lbl">complete</div></div>
-      <div class="hdr-btns">
-        <button class="hbtn ghost" onclick="showPrint()"><i class="ti ti-printer"></i> <span>Preview & Send</span></button>
-        <button class="hbtn danger" onclick="clearAll()" title="Reset all"><i class="ti ti-trash"></i></button>
-      </div>
-    </div>
+<div class="container">
+  <div class="header">
+    <div class="logo">⚡</div>
+    <h1>CyberForge — Start Your Project</h1>
+    <p>Choose your service below. Each service has a tailored form to understand your needs.</p>
   </div>
-  <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-  <div class="tabs" id="tabs"></div>
-  <div class="sec-hdr">
-    <div>
-      <div class="eyebrow" id="sec-eyebrow"></div>
-      <h2 id="sec-title"></h2>
-      <p id="sec-sub"></p>
-    </div>
-    <div class="sec-pct"><div class="n" id="sec-pct-n">0%</div><div class="l">this section</div></div>
-  </div>
-  <div class="fields" id="fields"></div>
-  <div class="nav-bar">
-    <button class="btn sec" id="prev-btn" onclick="go(-1)"><i class="ti ti-arrow-left"></i> Previous</button>
-    <div class="nav-dots" id="nav-dots"></div>
-    <button class="btn pri" id="next-btn" onclick="go(1)">Next <i class="ti ti-arrow-right"></i></button>
+  <div class="service-grid">
+    <a href="web-dev.html" class="service-card">
+      <div class="icon">💻</div>
+      <h3>Web Development</h3>
+      <p>Corporate websites, e-commerce stores, web applications, and landing pages.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="mobile-app.html" class="service-card">
+      <div class="icon">📱</div>
+      <h3>Mobile App</h3>
+      <p>iOS and Android applications for e-commerce, booking, delivery, and more.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="cybersecurity.html" class="service-card">
+      <div class="icon">🛡️</div>
+      <h3>Cybersecurity Audit</h3>
+      <p>Security assessment for web apps, mobile apps, networks, and cloud services.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="pentesting.html" class="service-card">
+      <div class="icon">🎯</div>
+      <h3>Penetration Testing</h3>
+      <p>Simulated attacks to find vulnerabilities before real hackers do.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="ethical-hacking.html" class="service-card">
+      <div class="icon">🔓</div>
+      <h3>Ethical Hacking</h3>
+      <p>Red team operations, social engineering, and physical security testing.</p>
+      <span class="cta">Get Started →</span>
+    </a>
+    <a href="it-consulting.html" class="service-card">
+      <div class="icon">🖥️</div>
+      <h3>IT Consulting</h3>
+      <p>Infrastructure setup, cloud migration, network design, and technical training.</p>
+      <span class="cta">Get Started →</span>
+    </a>
   </div>
 </div>
-
-<div id="print-view"></div>
-<div class="toast" id="toast"></div>
-
-<script>
-const NAV='#1A3C5E',ACC='#2E86C1',GLD='#D4AC0D',GRN='#1E8449';
-const SECS=[
-{id:'A',title:'Client & Business',sub:'About you and what your business does',fields:[
- {i:'a_name',l:'Full name / contact',t:'text',h:'Your name as client',r:1},
- {i:'a_biz',l:'Business / company name',t:'text',h:'If applicable'},
- {i:'a_industry',l:'Industry / sector',t:'text',h:'e.g. Retail, Healthcare, Education, Fintech',r:1},
- {i:'a_email',l:'Email address',t:'email',h:'Primary contact email',r:1},
- {i:'a_phone',l:'Phone / WhatsApp',t:'tel',h:'Best number to reach you'},
- {i:'a_country',l:'Country / location',t:'text',h:'Where your business operates',r:1},
- {i:'a_website',l:'Existing website',t:'text',h:"URL or write 'None'"},
- {i:'a_desc',l:'Describe your business',t:'ta',h:'What does it do? Who does it serve? What problem does it solve?',rows:4,r:1},
- {i:'a_competitors',l:'Main competitors',t:'ta',h:'List 2–5 competitors and what you like or dislike about them.',rows:3},
- {i:'a_problem',l:'What problem does this project solve?',t:'ta',h:'Describe the pain point or opportunity driving this project.',rows:3,r:1},
- {i:'a_goal',l:'Main goal for this project',t:'ta',h:'e.g. Increase sales, automate a process, reach customers online...',rows:3,r:1},
- {i:'a_success',l:'What does success look like to you?',t:'ta',h:'How will you know the project was a success? Any specific metrics?',rows:2},
- {i:'a_decision',l:'Main decision-maker',t:'text',h:'Name and role'},
- {i:'a_stakeholders',l:'Other stakeholders involved',t:'text',h:'e.g. manager, co-founder, marketing team'},
- {i:'a_mgr',l:'Who will manage the app after launch?',t:'text',h:'Yourself, your IT team, or no one?'},
-]},
-{id:'B',title:'Project Requirements',sub:'Exactly what needs to be built',fields:[
- {i:'b_types',l:'Project type — select all that apply',t:'cb',r:1,opts:['Mobile App (iOS only)','Mobile App (Android only)','Mobile App (iOS + Android)','Web Application','Website / Landing Page','E-Commerce Store','Admin Dashboard / CMS','API / Backend only','Desktop App','Other']},
- {i:'b_other',l:'Other — describe',t:'text',h:"If you selected 'Other' above"},
- {i:'b_must',l:'MUST HAVE features',t:'ta',h:'Features the app cannot work without. e.g. login, product catalog, payments, booking...',rows:5,r:1},
- {i:'b_nice',l:'NICE TO HAVE features',t:'ta',h:'Extras if budget allows. e.g. push notifications, analytics, referral system...',rows:3},
- {i:'b_users',l:'Who will use this app?',t:'ta',h:'Describe each user type and what they can do. e.g. General public, admin staff, drivers...',rows:4,r:1},
- {i:'b_tech',l:'Preferred technology / platform',t:'text',h:"e.g. React Native, Flutter, Next.js — or write 'No preference'"},
- {i:'b_db',l:'Database needs',t:'text',h:"e.g. Users, products, orders — or 'Not sure'"},
- {i:'b_integrations',l:'Third-party integrations needed',t:'ta',h:'e.g. PayPal, Stripe, Google Maps, WhatsApp, social login, SMS...',rows:3},
- {i:'b_hosting',l:'Hosting / server',t:'rb',opts:['Yes — I need hosting arranged','No — I already have hosting','Not sure yet']},
- {i:'b_domain',l:'Domain name',t:'rb',opts:['I have a domain already','I need help getting one','Not sure yet']},
- {i:'b_admin',l:'Do you need an admin panel?',t:'rb',opts:['Yes','No','Not sure']},
- {i:'b_lang',l:'Language requirements',t:'text',h:'English only? Multiple languages? Which ones?'},
- {i:'b_existing',l:'Any existing systems to connect to?',t:'ta',h:'e.g. existing site, accounting software, CRM, inventory system...',rows:2},
- {i:'b_content',l:'Who will provide the content?',t:'rb',opts:['I (client) will provide everything','Developer should help create content','Both — shared responsibility']},
- {i:'b_logo',l:'Do you have a logo?',t:'rb',opts:['Yes — I will provide it','No — need design from scratch','Have one but needs refreshing']},
- {i:'b_images',l:'Do you have photos / images?',t:'rb',opts:['Yes','No — need stock photos sourced','Partially']},
- {i:'b_copy',l:'Do you have written copy / text?',t:'rb',opts:['Yes — fully prepared','No','Partially prepared']},
- {i:'b_refs',l:'Reference apps or websites you like',t:'ta',h:'Paste links and explain what you like about them.',rows:3},
-]},
-{id:'C',title:'Design & Branding',sub:'Visual direction, style, and user experience preferences',fields:[
- {i:'c_colors',l:'Brand colors',t:'text',h:"Hex codes or describe — e.g. 'blue and white', '#0055FF'"},
- {i:'c_fonts',l:'Brand fonts',t:'text',h:"e.g. 'We use Montserrat' — or 'No preference'"},
- {i:'c_personality',l:'Brand personality',t:'ta',h:'e.g. Professional & formal? Fun & energetic? Minimal & clean? Luxurious?',rows:3},
- {i:'c_style',l:'Design style — select all that apply',t:'cb',opts:['Minimal & clean','Bold & colorful','Corporate & professional','Modern & trendy','Fun & playful','Dark / night mode preferred','Classic / traditional','No preference — developer decides']},
- {i:'c_refdesigns',l:'Reference designs you love',t:'ta',h:'Links to apps or sites with designs you admire, and why.',rows:3},
- {i:'c_avoid',l:'Design elements to AVOID',t:'ta',h:'Colors, styles, or approaches you dislike.',rows:2},
- {i:'c_age',l:'Target audience age range',t:'text',h:'e.g. 18–35, all ages, 30–60...',r:1},
- {i:'c_device',l:'Primary device users will use',t:'rb',opts:['Mostly mobile (phones)','Mostly desktop / laptop','Both equally']},
- {i:'c_savvy',l:'How tech-savvy are your users?',t:'rb',opts:['Beginners — keep it very simple','Average / general public','Tech-savvy professionals']},
- {i:'c_access',l:'Accessibility requirements',t:'ta',h:'e.g. large text for elderly, screen reader support, high contrast...',rows:2},
-]},
-{id:'D',title:'Budget & Timeline',sub:'Financial expectations and project schedule',fields:[
- {i:'d_budget',l:'Total budget range',t:'rb',r:1,opts:['Under $500','$500 – $1,000','$1,000 – $3,000','$3,000 – $7,000','$7,000 – $15,000','$15,000 – $30,000','$30,000+','Not sure — need a quote first']},
- {i:'d_flex',l:'Budget flexibility',t:'rb',opts:['Hard limit — cannot exceed','Slightly flexible for essential features','Flexible if it delivers clearly more value']},
- {i:'d_payment',l:'Preferred payment structure',t:'rb',opts:['50% upfront + 50% on delivery','Milestone-based (multiple stages)','Full payment upfront (small projects)','Other — discuss separately']},
- {i:'d_currency',l:'Currency',t:'rb',opts:['USD ($)','EUR (€)','GBP (£)','Local currency (specify below)']},
- {i:'d_curr_other',l:'Local currency — specify',t:'text'},
- {i:'d_includes',l:'What should your budget cover?',t:'cb',opts:['Design & development','Hosting setup','Domain registration','App Store submission fees','Ongoing maintenance','Training for my team','Content creation']},
- {i:'d_deadline',l:'When do you need this project?',t:'text',h:'Hard deadline date, preferred date, or Flexible',r:1},
- {i:'d_event',l:'Specific launch event or date?',t:'text',h:'e.g. product launch, conference, seasonal campaign...'},
- {i:'d_speed',l:'How fast do you need updates / responses?',t:'rb',opts:['Urgent — within days','Normal — 1 to 2 weeks','Flexible — no pressure']},
- {i:'d_phases',l:'Do you want the project in phases?',t:'ta',h:'e.g. MVP first then full version? Phase 1 then Phase 2?',rows:2},
- {i:'d_maint',l:'Maintenance after launch?',t:'rb',opts:['Yes — monthly retainer','Yes — per-issue billing','No — build only','Undecided']},
- {i:'d_updater',l:'Who will update content after launch?',t:'rb',opts:['Developer (paid per update)','I will update it myself','My internal team','Shared']},
- {i:'d_training',l:'Do you need training on the system?',t:'rb',opts:['Yes','No','Maybe later']},
-]},
-{id:'E',title:'Communication',sub:'How we will work together throughout the project',fields:[
- {i:'e_channel',l:'Preferred communication channel',t:'rb',opts:['Email','WhatsApp','Slack','Zoom / Google Meet','Other']},
- {i:'e_ch_other',l:'Other channel — specify',t:'text'},
- {i:'e_meetings',l:'Meeting preference',t:'rb',opts:['Weekly check-in call','Every 2 weeks','Monthly','Only as needed (on-demand)']},
- {i:'e_updates',l:'How often should the developer send progress updates?',t:'rb',opts:['Every 2–3 days','Weekly','At each milestone only']},
- {i:'e_response',l:'How quickly can you respond to developer questions?',t:'rb',opts:['Within 24 hours','1–2 business days','3–5 business days','It varies']},
- {i:'e_feedback',l:'How do you prefer to give feedback?',t:'rb',opts:['Written notes (email / doc)','Video call review','Screen recording / screenshots','Mix of all methods']},
- {i:'e_extra',l:'Anything else about how you like to work?',t:'ta',h:'Preferences, constraints, or working style notes.',rows:3},
-]},
-{id:'F',title:'Background & Context',sub:'Past experience and other important details',fields:[
- {i:'f_prev',l:'Have you worked with developers before?',t:'rb',opts:["Yes — it went well","Yes — it didn't go well (tell us why)","No — this is my first time"]},
- {i:'f_prev_d',l:'If yes — what happened?',t:'ta',h:"What worked, what didn't? Any bad experiences to avoid?",rows:3},
- {i:'f_security',l:'Security or compliance requirements',t:'ta',h:'e.g. GDPR, HIPAA, secure payments, NDA needed...',rows:2},
- {i:'f_assets',l:'Existing branding assets you have',t:'cb',opts:['Logo file (PNG/SVG)','Brand guidelines document','Color palette defined','Font files','Photography / images','Social media assets','None of the above']},
- {i:'f_publish',l:'Where will the app be published?',t:'cb',opts:['Apple App Store','Google Play Store','Web browser only','Internal company use only','Other']},
- {i:'f_users_n',l:'Expected number of users at launch',t:'rb',opts:['Under 100','100 – 1,000','1,000 – 10,000','10,000+','Not sure']},
- {i:'f_else',l:'Anything else the developer must know?',t:'ta',h:'Any details, concerns, constraints, or ideas not covered above.',rows:4},
- {i:'f_confid',l:'Confidentiality',t:'rb',opts:['Developer may show this project in their portfolio','Confidential — do not share publicly','Partial — discuss separately']},
-]},
-{id:'G',title:'Terms Review',sub:'Review and acknowledge the project terms before signing',fields:[
- {i:'g_scope',l:'Scope acknowledgment',t:'rb',r:1,opts:['I understand features not listed here are OUT OF SCOPE and need a new quote','I need clarification on scope before signing']},
- {i:'g_pay',l:'Payment terms acknowledgment',t:'rb',r:1,opts:['I understand a deposit is required before work begins and payments are non-refundable for completed work','I need clarification on payment terms']},
- {i:'g_rev',l:'Revisions policy acknowledgment',t:'rb',r:1,opts:['I understand agreed revision rounds are included and extra revisions are billed separately','I need clarification on revisions']},
- {i:'g_ip',l:'Intellectual property acknowledgment',t:'rb',r:1,opts:['I understand I own all deliverables ONLY after full final payment is received','I need clarification on ownership']},
- {i:'g_q',l:'Questions or concerns about the terms?',t:'ta',h:'List anything you want to discuss or clarify before signing.',rows:3},
-]},
-{id:'H',title:'Sign-Off',sub:'Final project summary and agreement',fields:[
- {i:'h_name',l:'Project name',t:'text',h:'What do you want to call this project?',r:1},
- {i:'h_cost',l:'Total agreed cost',t:'text',h:'As quoted and agreed with developer'},
- {i:'h_deposit',l:'Deposit amount',t:'text',h:'Initial payment before work begins'},
- {i:'h_start',l:'Estimated start date',t:'text'},
- {i:'h_end',l:'Estimated completion date',t:'text'},
- {i:'h_scope',l:'Agreed features — scope of work',t:'ta',h:'List every agreed feature here. This becomes the binding project scope.',rows:8,r:1},
- {i:'h_cname',l:'Client full name',t:'text',r:1},
- {i:'h_cdate',l:'Date signed by client',t:'text'},
- {i:'h_dname',l:'Developer full name',t:'text'},
- {i:'h_ddate',l:'Developer date',t:'text'},
-]}
-];
-
-let cur=0,data={};
-
-function load(){try{const s=localStorage.getItem('cdf_v3');if(s)data=JSON.parse(s);}catch(e){}renderAll();}
-
-let stimer;
-function save(){
-  clearTimeout(stimer);
-  stimer=setTimeout(()=>{
-    document.getElementById('save-lbl').textContent='Saving...';
-    try{localStorage.setItem('cdf_v3',JSON.stringify(data));}catch(e){}
-    setTimeout(()=>document.getElementById('save-lbl').textContent='✓ Progress saved',400);
-    setTimeout(()=>document.getElementById('save-lbl').textContent='Auto-saves as you type',3000);
-  },800);
-}
-
-function set(id,val){data[id]=val;save();updatePcts();}
-function tog(id,opt){const c=data[id]||[];data[id]=c.includes(opt)?c.filter(o=>o!==opt):[...c,opt];save();updatePcts();}
-function clearAll(){if(confirm('Clear all answers and start over?')){data={};try{localStorage.removeItem('cdf_v3');}catch(e){}cur=0;renderAll();}}
-
-function pct(sec){
-  const req=sec.fields.filter(f=>f.r);
-  if(!req.length){const a=sec.fields.filter(f=>{const v=data[f.i];return Array.isArray(v)?v.length>0:v&&String(v).trim()!=='';});return a.length?Math.round(a.length/sec.fields.length*100):0;}
-  const fil=req.filter(f=>{const v=data[f.i];return Array.isArray(v)?v.length>0:v&&String(v).trim()!=='';});
-  return Math.round(fil.length/req.length*100);
-}
-function totalPct(){return Math.round(SECS.reduce((s,sec)=>s+pct(sec),0)/SECS.length);}
-
-function updatePcts(){
-  const tp=totalPct();
-  document.getElementById('tot-pct').textContent=tp+'%';
-  document.getElementById('prog-fill').style.width=tp+'%';
-  const sp=pct(SECS[cur]);
-  const ne=document.getElementById('sec-pct-n');
-  if(ne){ne.textContent=sp+'%';ne.style.color=sp>=100?GRN:ACC;}
-  document.querySelectorAll('.tab').forEach((t,i)=>{
-    t.className='tab'+(i===cur?' act':'');
-    const p=pct(SECS[i]);
-    if(i!==cur){if(p>=100)t.classList.add('done');else if(p>0)t.classList.add('partial');}
-    const dot=t.querySelector('.dot');
-    if(i!==cur)dot.style.background=p>=100?'#2ECC71':p>0?ACC:'var(--border)';
-  });
-  document.querySelectorAll('.nav-dot').forEach((d,i)=>{
-    d.className='nav-dot'+(i===cur?' act':pct(SECS[i])>0?' has':'');
-  });
-}
-
-function fieldHTML(f){
-  const v=data[f.i]||'';
-  const lbl=`<label class="fl" for="f_${f.i}">${f.l}${f.r?'<span class="req">*</span>':''}</label>`;
-  const hint=f.h?`<span class="fhint">${f.h}</span>`:'';
-  if(f.t==='text'||f.t==='email'||f.t==='tel'){
-    return `<div class="fw">${lbl}<input id="f_${f.i}" type="${f.t}" data-id="${f.i}" value="${String(v).replace(/"/g,'&quot;')}" placeholder="${f.h||''}">${hint}</div>`;
-  }
-  if(f.t==='ta'){
-    return `<div class="fw">${lbl}${hint}<textarea id="f_${f.i}" data-id="${f.i}" rows="${f.rows||3}">${String(v).replace(/</g,'&lt;')}</textarea></div>`;
-  }
-  if(f.t==='cb'){
-    const items=(f.opts||[]).map(o=>{
-      const esc=o.replace(/"/g,'&quot;');
-      const chk=(data[f.i]||[]).includes(o)?'checked':'';
-      return `<label class="opt-row"><input type="checkbox" data-gid="${f.i}" data-opt="${esc}" ${chk}>${o}</label>`;
-    }).join('');
-    return `<div class="fw">${lbl}<div class="cb-grid">${items}</div></div>`;
-  }
-  if(f.t==='rb'){
-    const items=(f.opts||[]).map(o=>{
-      const esc=o.replace(/"/g,'&quot;');
-      const chk=v===o?'checked':'';
-      return `<label class="opt-row"><input type="radio" name="${f.i}" data-id="${f.i}" value="${esc}" ${chk}>${o}</label>`;
-    }).join('');
-    return `<div class="fw">${lbl}<div class="rb-list">${items}</div></div>`;
-  }
-  return '';
-}
-
-function renderSection(){
-  const sec=SECS[cur];
-  document.getElementById('sec-eyebrow').textContent=`Part ${sec.id}  ·  ${cur+1} of ${SECS.length}`;
-  document.getElementById('sec-title').textContent=sec.title;
-  document.getElementById('sec-sub').textContent=sec.sub;
-  document.getElementById('fields').innerHTML=sec.fields.map(fieldHTML).join('');
-  const nb=document.getElementById('next-btn');
-  if(cur===SECS.length-1){nb.innerHTML='<i class="ti ti-check"></i> Review & Print';nb.className='btn suc';nb.onclick=showPrint;}
-  else{nb.innerHTML='Next <i class="ti ti-arrow-right"></i>';nb.className='btn pri';nb.onclick=()=>go(1);}
-  document.getElementById('prev-btn').disabled=cur===0;
-  bindFields();
-}
-
-function renderTabs(){
-  document.getElementById('tabs').innerHTML=SECS.map((s,i)=>`<button class="tab${i===cur?' act':''}" onclick="goTo(${i})" title="${s.title}"><span class="letter">${s.id}</span><div class="dot"></div></button>`).join('');
-  document.getElementById('nav-dots').innerHTML=SECS.map((_,i)=>`<div class="nav-dot${i===cur?' act':''}"></div>`).join('');
-}
-
-function renderAll(){renderTabs();renderSection();updatePcts();}
-
-function go(d){cur=Math.max(0,Math.min(SECS.length-1,cur+d));renderAll();window.scrollTo(0,0);}
-function goTo(i){cur=i;renderAll();window.scrollTo(0,0);}
-
-function bindFields(){
-  document.querySelectorAll('[data-id]').forEach(el=>{
-    if(el.type==='radio'){el.addEventListener('change',()=>{set(el.dataset.id,el.value);});}
-    else{el.addEventListener('input',()=>set(el.dataset.id,el.value));}
-  });
-  document.querySelectorAll('[data-gid]').forEach(el=>{
-    el.addEventListener('change',()=>tog(el.dataset.gid,el.dataset.opt));
-  });
-}
-
-function showPrint(){
-  document.getElementById('shell').style.display='none';
-  const tp=totalPct();
-  let html=`<div class="print-actions no-print">
-    <button class="btn sec" onclick="hidePrint()"><i class="ti ti-arrow-left"></i> Back to form</button>
-    <button class="btn pri" onclick="window.print()"><i class="ti ti-printer"></i> Print / Save PDF</button>
-    <button class="btn sec" onclick="copyAnswers()"><i class="ti ti-copy"></i> Copy answers</button>
-    <button class="btn sec" onclick="downloadHTML()"><i class="ti ti-download"></i> Download summary</button>
-  </div>
-  <div class="share-cards no-print">
-    <div class="share-card"><h3><i class="ti ti-mail" style="color:${ACC}"></i> Send to client by email</h3><p>Click <strong>Download summary</strong> to get an HTML file, then attach it to your email. The client opens it in any browser.</p></div>
-    <div class="share-card"><h3><i class="ti ti-device-floppy" style="color:${ACC}"></i> Save as PDF</h3><p>Click <strong>Print / Save PDF</strong> then choose <em>Save as PDF</em> in your print dialog. Share the PDF via any channel.</p></div>
-  </div>
-  <div class="print-hdr">
-    <h1>Client Project Discovery Form</h1>
-    <p>Date: ${new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'})} &nbsp;·&nbsp; Completion: ${tp}%</p>
-  </div>`;
-  SECS.forEach(sec=>{
-    const ans=sec.fields.filter(f=>{const v=data[f.i];return Array.isArray(v)?v.length>0:v&&String(v).trim()!=='';});
-    if(!ans.length)return;
-    html+=`<div class="print-sec"><div class="print-sec-hdr"><strong>Part ${sec.id} — ${sec.title}</strong><span>${sec.sub}</span></div>`;
-    ans.forEach(f=>{
-      const v=data[f.i];
-      const disp=Array.isArray(v)?v.join(', '):String(v);
-      html+=`<div class="print-field"><div class="pl">${f.l}</div><div class="pv">${disp.replace(/\n/g,'<br>').replace(/</g,'&lt;').replace(/&lt;br>/g,'<br>')}</div></div>`;
-    });
-    html+=`</div>`;
-  });
-  const cn=data.h_cname||'________________________';
-  const cd=data.h_cdate||'________________________';
-  const dn=data.h_dname||'________________________';
-  const dd=data.h_ddate||'________________________';
-  html+=`<div class="sigs">
-    <div class="sig-box"><div class="title">Client Signature</div><div class="sig-line"></div><div class="sig-info">Name: ${cn}<br>Date: ${cd}</div></div>
-    <div class="sig-box"><div class="title">Developer Signature</div><div class="sig-line"></div><div class="sig-info">Name: ${dn}<br>Date: ${dd}</div></div>
-  </div>`;
-  document.getElementById('print-view').innerHTML=html;
-  document.getElementById('print-view').style.display='block';
-  window.scrollTo(0,0);
-}
-
-function hidePrint(){
-  document.getElementById('shell').style.display='block';
-  document.getElementById('print-view').style.display='none';
-}
-
-function copyAnswers(){
-  let txt='CLIENT PROJECT DISCOVERY FORM\n'+'='.repeat(40)+'\n\n';
-  SECS.forEach(sec=>{
-    const ans=sec.fields.filter(f=>{const v=data[f.i];return Array.isArray(v)?v.length>0:v&&String(v).trim()!=='';});
-    if(!ans.length)return;
-    txt+=`PART ${sec.id} — ${sec.title.toUpperCase()}\n${'-'.repeat(30)}\n`;
-    ans.forEach(f=>{
-      const v=data[f.i];
-      txt+=`${f.l}:\n${Array.isArray(v)?v.join(', '):v}\n\n`;
-    });
-    txt+='\n';
-  });
-  navigator.clipboard.writeText(txt).then(()=>toast('Answers copied to clipboard!')).catch(()=>toast('Select all text and copy manually.'));
-}
-
-function downloadHTML(){
-  let txt='CLIENT PROJECT DISCOVERY FORM\n'+'='.repeat(40)+'\n\n';
-  SECS.forEach(sec=>{
-    const ans=sec.fields.filter(f=>{const v=data[f.i];return Array.isArray(v)?v.length>0:v&&String(v).trim()!=='';});
-    if(!ans.length)return;
-    txt+=`PART ${sec.id} — ${sec.title.toUpperCase()}\n${'-'.repeat(30)}\n`;
-    ans.forEach(f=>{
-      const v=data[f.i];
-      txt+=`${f.l}:\n${Array.isArray(v)?v.join(', '):v}\n\n`;
-    });
-  });
-  const blob=new Blob([txt],{type:'text/plain'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=`discovery_${(data.h_name||data.a_name||'client').replace(/\s+/g,'_').toLowerCase()}_${new Date().toISOString().slice(0,10)}.txt`;
-  a.click();
-  toast('Summary downloaded!');
-}
-
-function toast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2800);
-}
-
-load();
-</script>
 </body>
 </html>
